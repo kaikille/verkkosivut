@@ -3,7 +3,7 @@
 </p>
 
 The website of Taitoa Kaikille ry, a Finnish registered association, at
-[https://kaikille.github.io/verkkosivut/](https://kaikille.github.io/verkkosivut/).
+[https://taitoakaikille.fi/](https://taitoakaikille.fi/).
 
 It is one page in Finnish, written by hand in HTML and CSS, with no JavaScript and no build step. To
 view it locally, run this in a clone of the repository and open
