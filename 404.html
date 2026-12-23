@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sivua ei löytynyt - Taitoa Kaikille ry</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #ffffff;
+      --ink: #2b1236;
+      --purple: #662482;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #1c0f24;
+        --ink: #f3e9f7;
+        --purple: #dcaef5;
+      }
+    }
+
+    body {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 15vh, 9rem) clamp(1.25rem, 5vw, 4rem);
+      background: var(--page);
+      color: var(--ink);
+      font: 1.375rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      color: var(--purple);
+      font: 700 clamp(2.5rem, 9vw, 5rem)/1.05 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--purple);
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sivua ei löytynyt</h1>
+    <p>Tässä osoitteessa ei ole sivua. <a href="https://kaikille.github.io/verkkosivut/">Siirry Taitoa Kaikille ry:n etusivulle</a>.</p>
+  </main>
+</body>
+</html>
