@@ -14,4 +14,5 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Code [AGPL-3.0-or-later](LICENSE), the rest, such as the texts and pictures,
-[CC BY-SA 4.0](LICENSE-PROSE).
+[CC BY-SA 4.0](LICENSE-PROSE). Neither licence covers the logo or the pictures of the board members in
+`src/assets/board/`.
