@@ -189,20 +189,12 @@ h1 span:last-child {
   margin-top: 1.5rem;
 }
 
-.board img,
-.initials {
+.board img {
   display: block;
   width: 8rem;
   height: 8rem;
   margin-bottom: 0.75rem;
   border-radius: 50%;
-}
-
-.initials {
-  background: var(--band);
-  color: var(--on-band);
-  font: 700 2.75rem/8rem var(--display);
-  text-align: center;
 }
 
 .board h3 + p {
