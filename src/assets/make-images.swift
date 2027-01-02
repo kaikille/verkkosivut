@@ -1,5 +1,4 @@
-// Draws the README banner (1280x400, written at twice that), the repository's social preview card
-// and the site's Open Graph picture (both 1280x640).
+// Draws the repository's social preview card and the site's Open Graph picture (both 1280x640).
 // Run from the repository root on a Mac: swift src/assets/make-images.swift
 import CoreGraphics
 import CoreText
@@ -20,21 +19,19 @@ let purple = color(0x662482)
 let orange = color(0xf7931a)
 
 struct Layout {
-    var width: CGFloat, height: CGFloat, scale: Int
-    var left: CGFloat, nameSize: CGFloat, nameBaseline: CGFloat, nameOnOneLine: Bool
+    var width: CGFloat, height: CGFloat
+    var left: CGFloat, nameSize: CGFloat, nameBaseline: CGFloat
     var bandTop: CGFloat, textSize: CGFloat
 }
 
 func draw(_ layout: Layout, lines: [String], to file: String) throws {
     let context = CGContext(
-        data: nil, width: Int(layout.width) * layout.scale, height: Int(layout.height) * layout.scale,
+        data: nil, width: Int(layout.width), height: Int(layout.height),
         bitsPerComponent: 8, bytesPerRow: 0, space: space,
         bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-    context.scaleBy(x: CGFloat(layout.scale), y: CGFloat(layout.scale))
 
-    /// Draws the text with the ink of its first letter at `x` and returns where the ink ends.
-    @discardableResult
-    func text(_ string: String, font: String, size: CGFloat, color: CGColor, x: CGFloat, baseline: CGFloat) -> CGFloat {
+    /// Draws the text with the ink of its first letter at `x`.
+    func text(_ string: String, font: String, size: CGFloat, color: CGColor, x: CGFloat, baseline: CGFloat) {
         let attributes: [NSAttributedString.Key: Any] = [
             NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName(font as CFString, size, nil),
             NSAttributedString.Key(kCTForegroundColorAttributeName as String): color,
@@ -43,7 +40,6 @@ func draw(_ layout: Layout, lines: [String], to file: String) throws {
         let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
         context.textPosition = CGPoint(x: x - ink.minX, y: layout.height - baseline)
         CTLineDraw(line, context)
-        return x + ink.width
     }
 
     context.setFillColor(white)
@@ -52,11 +48,10 @@ func draw(_ layout: Layout, lines: [String], to file: String) throws {
     context.setFillColor(purple)
     context.fill(CGRect(x: 0, y: 0, width: layout.width, height: bandHeight))
 
-    let firstEnd = text("Taitoa", font: "AvenirNext-Bold", size: layout.nameSize, color: green,
-                        x: layout.left, baseline: layout.nameBaseline)
+    text("Taitoa", font: "AvenirNext-Bold", size: layout.nameSize, color: green,
+         x: layout.left, baseline: layout.nameBaseline)
     text("Kaikille ry", font: "AvenirNext-Bold", size: layout.nameSize, color: purple,
-         x: layout.nameOnOneLine ? firstEnd + layout.nameSize * 0.3 : layout.left,
-         baseline: layout.nameOnOneLine ? layout.nameBaseline : layout.nameBaseline + layout.nameSize)
+         x: layout.left, baseline: layout.nameBaseline + layout.nameSize)
 
     let lineHeight = layout.textSize * 1.35
     let blockHeight = lineHeight * CGFloat(lines.count)
@@ -77,13 +72,9 @@ func draw(_ layout: Layout, lines: [String], to file: String) throws {
     print("Wrote \(url.path)")
 }
 
-let banner = Layout(
-    width: 1280, height: 400, scale: 2,
-    left: 80, nameSize: 141, nameBaseline: 186, nameOnOneLine: true, bandTop: 264, textSize: 44)
 let card = Layout(
-    width: 1280, height: 640, scale: 1,
-    left: 90, nameSize: 204, nameBaseline: 206, nameOnOneLine: false, bandTop: 474, textSize: 42)
+    width: 1280, height: 640,
+    left: 90, nameSize: 204, nameBaseline: 206, bandTop: 474, textSize: 42)
 
-try draw(banner, lines: ["The association's website"], to: "readme-banner.png")
 try draw(card, lines: ["The association's website", "github.com/kaikille/verkkosivut"], to: "social-preview.png")
 try draw(card, lines: ["Avointa lähdekoodia, yksityisyyttä suojaavaa", "tekniikkaa ja tietoteknistä osaamista"], to: "og-image.png")

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/readme-banner.png" width="600" alt="Taitoa Kaikille ry: the association's website">
+  <img src="src/assets/screenshot.png" width="760" alt="The top of the website: the name Taitoa Kaikille ry, a sentence in Finnish on what the association promotes, and its green sun logo">
 </p>
 
 The website of Taitoa Kaikille ry, a Finnish registered association, at
